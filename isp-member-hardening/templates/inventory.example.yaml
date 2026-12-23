@@ -1,0 +1,52 @@
+# Inventaris operator. Salin menjadi inventory.yaml dan isi.
+# Jangan menaruh password, community SNMP, atau kunci di berkas ini.
+
+operator:
+  nama: "PT Contoh Net"
+  asn: 64500                      # contoh; ganti dengan ASN sendiri
+  kontak_noc: "+62-xxx"
+  pic_keamanan: "Nama PIC"
+
+kebijakan:
+  auto_apply: tidak               # tidak | rendah
+  jendela_pemeliharaan: "Selasa & Kamis 01:00-04:00 WIB"
+  masa_freeze: []                 # mis. ["2026-12-23..2027-01-02"]
+  auto_blackhole:
+    aktif: tidak
+    ambang_mbps: null
+    durasi_maks_menit: null
+    jangan_blackhole: []          # IP DNS, BRAS, gateway CGNAT, pelanggan korporat
+
+prefix:
+  sendiri: ["203.0.113.0/24"]     # alamat contoh dokumentasi
+  pelanggan_ber_as: []            # prefix pelanggan transit
+  pool_privat: ["100.64.0.0/10"]  # CGNAT / privat pelanggan (sumber sebelum NAT)
+  infrastruktur: []               # loopback, link point-to-point
+  pelanggan_publik: []            # blok IP publik yang dipakai pelanggan
+  manajemen: []                   # blok manajemen / VPN
+
+layanan_dipakai:
+  api_routeros: []                # IP server billing/NMS yang memakai API
+  snmp_nms: []
+  radius: []
+  resolver_dns_untuk_pelanggan: [] # router yang menjadi resolver pelanggan
+
+perangkat:
+  - nama: "border-1"
+    peran: border                 # border | bras | core | akses
+    vendor: mikrotik              # mikrotik | juniper | cisco
+    versi_os: "7.x"
+    alamat_manajemen: "x.x.x.x"
+    antarmuka_eksternal: ["sfp-sfpplus1", "sfp-sfpplus2"]
+    antarmuka_manajemen: ["ether1"]
+    routing_asimetris: ya         # menentukan metode anti-spoofing
+    kritikalitas: tinggi          # rendah | sedang | tinggi (urutan eksekusi)
+
+bgp:
+  upstream:
+    - nama: "Upstream A"
+      community_blackhole: null   # tanyakan ke penyedia
+  ix:
+    - nama: "IX regional"
+      route_server: []
+      community_blackhole: null

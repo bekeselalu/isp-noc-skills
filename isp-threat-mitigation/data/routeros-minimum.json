@@ -1,0 +1,12 @@
+{
+  "diperbarui": "2026-12-30",
+  "basi_setelah_hari": 14,
+  "sumber": [
+    "https://mikrotik.com/supportsec",
+    "https://mikrotik.com/supportsec/september-2026-vulnerability/",
+    "https://mikrotik.com/supportsec/cve-2026-84411/",
+    "https://mikrotik.com/supportsec/cve-2026-98432/"
+  ],
+  "minimum_per_cabang": {"6.49": "6.49.23", "7.24": "7.24.6", "7.25": "7.25.1"},
+  "cabang_lebih_baru_dari": "7.25"
+}

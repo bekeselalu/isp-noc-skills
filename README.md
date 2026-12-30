@@ -6,6 +6,7 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | Skill | Fungsi |
 | --- | --- |
 | [isp-member-hardening](isp-member-hardening/) | Audit dan hardening jaringan ISP di level anggota IX: anti-spoofing, amplifier DDoS, akses manajemen, BGP/RPKI, RTBH |
+| [isp-threat-mitigation](isp-threat-mitigation/) | Mitigasi ancaman siber: cek port terbuka ke publik, firewall akses manajemen, triase CVE, deteksi router disusupi, laporan insiden BSSN/Komdigi |
 
 ## Simulasi: apa yang sebenarnya dikerjakan skill ini
 

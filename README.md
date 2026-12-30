@@ -166,6 +166,127 @@ Hasil sapuan jaringan diubah menjadi draf email ke dit.ksstikmt@bssn.go.id:
 
 Skill ini tidak mengirim email. Operator melengkapi, meninjau, lalu mengirim.
 
+### Berkas yang dihasilkan
+
+| Berkas | Isi | Dikirim? |
+| --- | --- | --- |
+| `laporan.eml` | Draf email dengan dua lampiran di bawah, dibuka di aplikasi email | Ya, setelah ditinjau |
+| `laporan.md` | Kondisi, perangkat terdampak (alias), cara mengatasi, status penanganan | Ya, lampiran |
+| `usulan-advisory.md` | Cara mengatasi tanpa identitas ISP | Ya, lampiran |
+| `RAHASIA-alias.csv` | Pencocokan alias ke nama perangkat asli | **Jangan** |
+
+Semua contoh di bawah memakai ISP dan data fiktif.
+
+### Contoh email
+
+Untuk jenis `insiden`. Jenis `kerentanan` tidak memakai tembusan.
+
+```text
+Kepada   : dit.ksstikmt@bssn.go.id
+Tembusan : bantuanlayanan70@bssn.go.id, ict-csirt@komdigi.go.id
+Subjek   : Laporan insiden keamanan siber - PT Contoh Net (AS64500)
+Lampiran : laporan.md, usulan-advisory.md
+
+Yth. Direktorat Keamanan Siber dan Sandi TIK, Media, dan Transportasi BSSN,
+
+Bersama ini kami, PT Contoh Net (AS64500), menyampaikan laporan insiden pada
+jaringan kami beserta langkah penanganannya. Rinciannya ada di lampiran.
+
+Kami juga melampirkan usulan advisory tanpa identitas penyelenggara, untuk
+ditinjau bila bermanfaat bagi ISP lain.
+
+Nama perangkat dan alamat IP tidak kami cantumkan. Mohon informasi kanal yang
+aman bila data tersebut diperlukan.
+
+Kontak 24 jam: Nama PIC, +62 8xx-xxxx-xxxx, noc@contoh.example
+
+Hormat kami,
+PT Contoh Net
+```
+
+### Contoh lampiran 1: laporan.md
+
+Skrip menandai yang belum diketahui dengan `[ISI]`; di contoh ini sudah
+dilengkapi operator. Dipersingkat, versi lengkapnya di
+[contoh/laporan.md](isp-bssn-report/contoh/laporan.md).
+
+```markdown
+## Laporan awal
+
+1. Sistem dan pelanggan terdampak: Satu router border dan satu router akses; sekitar 200 pelanggan rumahan pada router akses.
+2. Waktu diketahui dan indikasinya: 30-12-2026 09.15 WIB. Ditemukan akun administrator yang tidak dikenal saat pemeriksaan rutin.
+3. Layanan yang terganggu: Tidak ada gangguan layanan sampai laporan ini dibuat.
+4. Tindakan yang sudah dilakukan: Log dan konfigurasi disalin, akses manajemen dibatasi, isolasi router border disiapkan.
+5. Bantuan yang dibutuhkan: Arahan analisis lanjutan dan kanal aman untuk mengirim bukti.
+
+## Ringkasan pemeriksaan
+
+3 perangkat ada di inventaris.
+
+| Status | Jumlah |
+| --- | --- |
+| INDIKASI DISUSUPI | 1 |
+| RENTAN DAN TERBUKA | 1 |
+| BELUM DIPERIKSA | 1 |
+
+Status adalah hasil pemeriksaan otomatis dan perlu dikonfirmasi.
+
+## Perangkat terdampak
+
+| Alias | Peran | Versi | Status | Prioritas |
+| --- | --- | --- | --- | --- |
+| Perangkat-01 | border | 7.19.5 | INDIKASI DISUSUPI | 1 |
+| Perangkat-02 | akses | 6.49.10 | RENTAN DAN TERBUKA | 1 |
+
+## Temuan dan cara mengatasinya
+
+### RouterOS rentan terhadap pengambilalihan lewat SSH (CVE-2026-67279, CVE-2026-86060)
+
+Perangkat: Perangkat-01, Perangkat-02
+
+Risiko: Penyerang yang dapat menjangkau port SSH bisa mengendalikan router tanpa login.
+
+1. Batasi SSH ke jaringan manajemen atau matikan sampai pembaruan terpasang.
+2. Perbarui ke RouterOS 7.24.3, 7.23.6, 6.49.21, atau yang lebih baru; utamakan rilis terbaru.
+3. Periksa tanda penyusupan sebelum dan sesudah pembaruan.
+
+Verifikasi: Versi sudah diperbarui dan port SSH tertutup dari internet serta jaringan pelanggan.
+
+Status penanganan: berjalan, SSH sudah dibatasi dan pembaruan dijadwalkan 02-01-2027.
+```
+
+### Contoh lampiran 2: usulan-advisory.md
+
+Dipersingkat, versi lengkapnya di
+[contoh/usulan-advisory.md](isp-bssn-report/contoh/usulan-advisory.md).
+
+```markdown
+# Usulan advisory: pengamanan perangkat jaringan ISP
+
+Status: USULAN. Belum ditinjau dan bukan terbitan BSSN.
+
+- Tanggal usulan: 30-12-2026
+- Sasaran: penyelenggara jasa internet dan pengelola alamat IP
+- Tingkat risiko: [ditentukan BSSN]
+
+## Ringkasan
+
+Usulan ini merangkum kelemahan yang ditemukan pada perangkat jaringan ISP dan
+cara mengatasinya. Uji setiap perubahan di perangkat yang tidak kritis lebih dulu.
+
+## 2. RouterOS rentan terhadap pengambilalihan lewat SSH (CVE-2026-67279, CVE-2026-86060)
+
+Risiko: Penyerang yang dapat menjangkau port SSH bisa mengendalikan router tanpa login.
+
+Cara mengatasi:
+
+1. Batasi SSH ke jaringan manajemen atau matikan sampai pembaruan terpasang.
+2. Perbarui ke RouterOS 7.24.3, 7.23.6, 6.49.21, atau yang lebih baru; utamakan rilis terbaru.
+3. Periksa tanda penyusupan sebelum dan sesudah pembaruan.
+
+Verifikasi: Versi sudah diperbarui dan port SSH tertutup dari internet serta jaringan pelanggan.
+```
+
 ## Cara pakai
 
 1. Unduh repo: `git clone https://github.com/bekeselalu/isp-noc-skills`

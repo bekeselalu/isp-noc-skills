@@ -1,0 +1,22 @@
+CONTOH dengan ISP dan data fiktif. Jangan dikirim.
+
+Kepada   : dit.ksstikmt@bssn.go.id
+Tembusan : bantuanlayanan70@bssn.go.id, ict-csirt@komdigi.go.id
+Subjek   : Laporan insiden keamanan siber - PT Contoh Net (AS64500)
+Lampiran : laporan.md, usulan-advisory.md
+
+Yth. Direktorat Keamanan Siber dan Sandi TIK, Media, dan Transportasi BSSN,
+
+Bersama ini kami, PT Contoh Net (AS64500), menyampaikan laporan insiden pada
+jaringan kami beserta langkah penanganannya. Rinciannya ada di lampiran.
+
+Kami juga melampirkan usulan advisory tanpa identitas penyelenggara, untuk
+ditinjau bila bermanfaat bagi ISP lain.
+
+Nama perangkat dan alamat IP tidak kami cantumkan. Mohon informasi kanal yang
+aman bila data tersebut diperlukan.
+
+Kontak 24 jam: Nama PIC, +62 8xx-xxxx-xxxx, noc@contoh.example
+
+Hormat kami,
+PT Contoh Net

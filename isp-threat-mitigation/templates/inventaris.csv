@@ -1,3 +1,3 @@
 nama,peran,vendor,model,versi,ip_manajemen,port_ssh,ip_publik,inti_atau_banyak_pelanggan,dieksploitasi,bisa_patch,alasan_tidak_patch,pic
 contoh-border-1,border,mikrotik,CCR,,10.0.0.1,22,203.0.113.1;203.0.113.2,ya,,ya,,
-contoh-olt-1,olt,merek-olt,,1.2.3,10.0.0.20,,,ya,tidak,tidak,vendor sudah berhenti mendukung,
+contoh-olt-1,olt,zte,C320,,10.0.0.20,,,ya,tidak,tidak,vendor sudah berhenti mendukung,

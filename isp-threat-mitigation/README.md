@@ -29,7 +29,8 @@ python3 scripts/rekap_jaringan.py --inventaris inventaris.csv --bukti bukti \
 
 Hasilnya satu tabel: perangkat, status, prioritas, bukti, dan PIC. Panduan
 lengkap ada di `references/sapuan-jaringan.md`. Pengumpulan otomatis baru
-mendukung MikroTik; perangkat lain tampil sebagai `BELUM DIPERIKSA`.
+mendukung MikroTik. OLT dinilai dari salinan CLI (`references/olt.md`). Perangkat
+lain tampil sebagai `BELUM DIPERIKSA`.
 
 ## Patching
 

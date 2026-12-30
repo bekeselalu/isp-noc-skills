@@ -23,6 +23,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_export_mikrotik as audit  # noqa: E402
+import audit_olt  # noqa: E402
 from kumpulkan_bukti import baca_inventaris, gagal  # noqa: E402
 
 BERKAS = {"export": "export.rsc", "log": "log.txt", "user": "user.txt",
@@ -58,6 +59,13 @@ def nilai(r, bukti, port, dipindai, sah):
            for k, f in BERKAS.items()} if mikrotik else {}
     temuan = audit.periksa(**isi) if mikrotik else []
     versi = r.get("versi", "")
+    olt = None if mikrotik else audit_olt.cari_vendor(r.get("vendor", ""))
+    berkas_olt = {}
+    if olt:
+        berkas_olt = {k: audit.baca(folder / f) if (folder / f).is_file() else None
+                      for k, f in (("versi", "olt-versi.txt"), ("config", "olt-config.txt"))}
+        temuan = audit_olt.periksa(olt, r.get("model", ""),
+                                   (berkas_olt["versi"] or "") + "\n" + versi, berkas_olt["config"])
     for teks in (isi.get("export"), isi.get("perangkat")):
         m = re.search(r"(?:by RouterOS|version:)\s*(\d+(?:\.\d+)+\w*)", teks or "")
         if m:
@@ -82,6 +90,7 @@ def nilai(r, bukti, port, dipindai, sah):
                               "temuan": f"User '{u}' tidak ada di daftar user sah; konfirmasi pemiliknya"})
 
     belum = [k for k in ("export", "log", "user", "perangkat") if isi.get(k) is None] if mikrotik \
+        else [f"olt-{k}.txt" for k, t in berkas_olt.items() if not t] if olt \
         else ["konfigurasi dan versi (cek manual ke vendor)"]
     if ip and not ip <= dipindai:
         belum.append("port publik")

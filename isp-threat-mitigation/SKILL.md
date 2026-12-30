@@ -1,6 +1,6 @@
 ---
 name: isp-threat-mitigation
-description: Mitigasi ancaman siber di jaringan ISP sendiri - cek port yang terbuka ke publik, pasang firewall penutup akses manajemen (MikroTik IPv4/IPv6, server Linux), triase CVE yang sudah dieksploitasi (KEV), periksa tanda router disusupi, amankan bukti, dan susun laporan insiden ke BSSN serta CSIRT Sektor TIK. Bisa menyapu seluruh perangkat ISP dan menunjuk perangkat mana yang terdampak. Gunakan saat operator ISP meminta mitigasi awal seluruh jaringan, mencari perangkat mana yang terdampak, cek port terbuka, tutup Winbox/SSH/API dari internet, cek versi RouterOS rentan, cek router kena hack, patching atau upgrade RouterOS, menangani perangkat yang tidak bisa dipatch atau mati setelah upgrade, tindak lanjut imbauan BSSN/Komdigi, atau lapor insiden siber.
+description: Mitigasi ancaman siber di jaringan ISP sendiri - cek port yang terbuka ke publik, pasang firewall penutup akses manajemen (MikroTik IPv4/IPv6, server Linux), triase CVE yang sudah dieksploitasi (KEV), periksa tanda router disusupi, amankan bukti, dan susun laporan insiden ke BSSN serta CSIRT Sektor TIK. Bisa menyapu seluruh perangkat ISP dan menunjuk perangkat mana yang terdampak. Gunakan saat operator ISP meminta mitigasi awal seluruh jaringan, mencari perangkat mana yang terdampak, cek port terbuka, tutup Winbox/SSH/API dari internet, cek versi RouterOS rentan, cek router kena hack, audit OLT (ZTE, FiberHome, Huawei, C-Data, BDCOM, Global, HSGQ, Hioso, ZIMMLINK, V-SOL), patching atau upgrade RouterOS, menangani perangkat yang tidak bisa dipatch atau mati setelah upgrade, tindak lanjut imbauan BSSN/Komdigi, atau lapor insiden siber.
 ---
 
 # ISP Threat Mitigation
@@ -90,6 +90,8 @@ disalin), jadwalkan patch kemudian.
   sehingga bisa dijadwalkan.
 - `scripts/patch_mikrotik.py`: buat rencana patch, lalu jalankan baris yang
   disetujui operator. Berhenti pada kegagalan pertama.
+- `scripts/audit_olt.py`: audit offline salinan CLI OLT, dan daftar perintah
+  baca per merek (`--daftar`).
 - `scripts/audit_export_mikrotik.py`: baca berkas `/export`, log, dan daftar
   user secara offline. Tidak menyentuh router.
 - `data/routeros-minimum.json`: versi minimum dan sumbernya. **Data ini cepat
@@ -106,7 +108,8 @@ ada temuan" berarti tidak ada pada yang diperiksa, bukan jaminan aman.
 
 - Perintah disusun dari dokumentasi dan belum diuji di setiap versi. Uji di
   lab atau perangkat paling tidak kritis.
-- OLT, firewall, VPN, dan hypervisor: pakai prinsip yang sama, tetapi ambil
+- OLT: ikuti `references/olt.md`. Pengumpulan datanya masih manual.
+- Switch, firewall, VPN, dan hypervisor: pakai prinsip yang sama, tetapi ambil
   perintah dan versi dari vendornya. Jangan mengarang sintaks.
 - Prioritas dan format laporan di sini adalah bantuan internal, bukan tafsir
   kewajiban hukum.

@@ -1,0 +1,233 @@
+{
+ "diperbarui": "2026-12-30",
+ "vendor": {
+  "zte": {
+   "alias": [
+    "zxa10"
+   ],
+   "perintah": [
+    "show version-running",
+    "show card",
+    "show running-config"
+   ],
+   "keyakinan": "didokumentasikan (C300/C320)",
+   "wajib": [
+    [
+     "line telnet access-class",
+     "LOGIN",
+     "Akses Telnet/SSH belum dibatasi access-class"
+    ],
+    [
+     "^snmp-server access-list",
+     "SNMP",
+     "SNMP belum dibatasi access-list"
+    ]
+   ],
+   "telnet_mati": "^ssh server only",
+   "celah": [
+    {
+     "cari": "C3[05]0M",
+     "versi": "",
+     "temuan": "ZTE C300M/C350M masuk daftar CVE-2022-39070 (akses tanpa kontrol yang benar)",
+     "sumber": "https://app.opencve.io/cve/?product=zxa10_c350m&vendor=zte"
+    }
+   ],
+   "sumber": [
+    "https://www.scribd.com/document/496373080/ZXA10-C300-C320-V2-0-1-Optical-Access-Convergence-Equipment-Command-Reference",
+    "https://foroisp.com/threads/1623-Comandos-de-ayuda-OLT-ZTE"
+   ]
+  },
+  "huawei": {
+   "alias": [
+    "smartax"
+   ],
+   "perintah": [
+    "display version",
+    "display patch all",
+    "display sysman service state",
+    "display current-configuration"
+   ],
+   "keyakinan": "contoh lapangan (MA5608T/MA5800)",
+   "wajib": [
+    [
+     "^sysman firewall telnet enable",
+     "LOGIN",
+     "Firewall sysman untuk Telnet belum aktif"
+    ],
+    [
+     "^sysman firewall ssh enable",
+     "LOGIN",
+     "Firewall sysman untuk SSH belum aktif"
+    ],
+    [
+     "^sysman firewall snmp enable",
+     "SNMP",
+     "Firewall sysman untuk SNMP belum aktif"
+    ]
+   ],
+   "telnet_mati": "",
+   "celah": [
+    {
+     "cari": "MA5600|MA5800|EA5800",
+     "versi": "V800R01(3C10|5C00|5C10|7C00|7C10|8C00|8C10)|V100R01(7C00|7C10|8C00|8C10|9C10)",
+     "temuan": "Versi SmartAX masuk daftar CVE-2020-9067 (eksekusi kode jarak jauh); cek patch",
+     "sumber": "https://app.opencve.io/cve/?product=smartax_ma5600t&vendor=huawei"
+    }
+   ],
+   "sumber": [
+    "https://ixnfo.com/en/configuring-huawei-ma5608t.html"
+   ]
+  },
+  "bdcom": {
+   "alias": [],
+   "perintah": [
+    "show version",
+    "show aaa users",
+    "show running-config"
+   ],
+   "keyakinan": "didokumentasikan (P3310/GP3600)",
+   "wajib": [
+    [
+     "^ip telnet access-class",
+     "LOGIN",
+     "Telnet belum dibatasi access-class"
+    ],
+    [
+     "^ip http access-class",
+     "HTTP",
+     "Web belum dibatasi access-class"
+    ]
+   ],
+   "telnet_mati": "",
+   "celah": [],
+   "sumber": [
+    "https://ixnfo.com/en/configuring-bdcom-p3310.html",
+    "https://tdtel.ru/upload/iblock/652/P3310C_Command_Manual.pdf"
+   ]
+  },
+  "vsol": {
+   "alias": [
+    "v-sol"
+   ],
+   "perintah": [
+    "show version",
+    "show running-config"
+   ],
+   "keyakinan": "didokumentasikan (V1600)",
+   "wajib": [
+    [
+     "login-access-list",
+     "LOGIN",
+     "login-access-list tidak tampil; pastikan pembatasan akses login"
+    ]
+   ],
+   "telnet_mati": "^login-access-list deny telnet",
+   "celah": [
+    {
+     "cari": "V1600(D4L|D-MINI|D\\b|G1|G2)",
+     "versi": "V?2\\.03\\.(69|57)|V?1\\.01\\.4[89]|V?2\\.0\\.7\\b|V?1\\.9\\.7\\b|V?1\\.1\\.4\\b",
+     "temuan": "Versi V-SOL masuk daftar akun tersembunyi yang dipublikasikan 2020",
+     "sumber": "https://seclists.org/fulldisclosure/2020/Jul/14"
+    },
+    {
+     "cari": "V1600(D|G[012]\\b)",
+     "versi": "",
+     "temuan": "Keluarga V-SOL V1600D/G masuk daftar temuan 2020; tanyakan firmware perbaikan ke vendor",
+     "sumber": "https://seclists.org/fulldisclosure/2020/Jul/14"
+    }
+   ],
+   "sumber": [
+    "https://howto.smartolt.com/olt-prepare-vsol.html",
+    "https://www.vsolcn.com/blog/vsol-gpon-olt-basics-and-configuration.html"
+   ]
+  },
+  "cdata": {
+   "alias": [
+    "c-data"
+   ],
+   "perintah": [],
+   "keyakinan": "perintah belum terverifikasi",
+   "wajib": [],
+   "telnet_mati": "",
+   "celah": [
+    {
+     "cari": "FD1104B|FD1108SN",
+     "versi": "V?1\\.2\\.2\\b|2\\.4\\.0(5_000|4_001|3_000)",
+     "temuan": "Versi C-Data terbukti memuat akun tersembunyi (publikasi 2020)",
+     "sumber": "https://seclists.org/fulldisclosure/2020/Jul/7"
+    },
+    {
+     "cari": "FD1(002S|104|108|204|208|216|608|616)|FD8000|\\b(72408A|9008A|9016A|92408A|92416A|9288|97\\d{2,3})\\b",
+     "versi": "",
+     "temuan": "Model C-Data masuk daftar yang diduga memuat akun tersembunyi (publikasi 2020)",
+     "sumber": "https://seclists.org/fulldisclosure/2020/Jul/7"
+    }
+   ],
+   "sumber": [
+    "https://seclists.org/fulldisclosure/2020/Jul/7"
+   ]
+  },
+  "fiberhome": {
+   "alias": [],
+   "perintah": [
+    "show version",
+    "show running-config"
+   ],
+   "keyakinan": "didokumentasikan (AN5516)",
+   "wajib": [],
+   "telnet_mati": "",
+   "celah": [],
+   "sumber": [
+    "https://idoc.pub/documents/cli-fiberhome-olt-qn85dd7yjpn1",
+    "https://www.thunder-link.com/fiberhome-olt-system-test-procedure"
+   ]
+  },
+  "hsgq": {
+   "alias": [],
+   "perintah": [
+    "show user"
+   ],
+   "keyakinan": "sebagian; perintah versi dan konfigurasi belum terverifikasi",
+   "wajib": [],
+   "telnet_mati": "",
+   "celah": [],
+   "sumber": [
+    "https://pdfcoffee.com/hsgq-epon-olt-command-user-manual-v220-pdf-free.html"
+   ]
+  },
+  "hioso": {
+   "alias": [],
+   "perintah": [
+    "show version",
+    "show running-config"
+   ],
+   "keyakinan": "dokumentasi komunitas (HA7302/HA7304)",
+   "wajib": [],
+   "telnet_mati": "",
+   "celah": [],
+   "sumber": [
+    "https://github.com/Masamune21-dev/KusumaVisionNMS/blob/main/docs/SMARTOLT_HIOSO_GUIDE.md"
+   ]
+  },
+  "global": {
+   "alias": [],
+   "perintah": [],
+   "keyakinan": "belum ada dokumentasi publik yang bisa diandalkan",
+   "wajib": [],
+   "telnet_mati": "",
+   "celah": [],
+   "sumber": []
+  },
+  "zimmlink": {
+   "alias": [
+    "zimlink"
+   ],
+   "perintah": [],
+   "keyakinan": "belum ada dokumentasi publik yang bisa diandalkan",
+   "wajib": [],
+   "telnet_mati": "",
+   "celah": [],
+   "sumber": []
+  }
+ }
+}

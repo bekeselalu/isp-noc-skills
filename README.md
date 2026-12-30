@@ -21,6 +21,7 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | Menutup Winbox, SSH, API, atau WebFig dari internet | `isp-threat-mitigation` |
 | Ada imbauan CVE baru dari BSSN, Komdigi, atau vendor | `isp-threat-mitigation` |
 | Curiga router disusupi | `isp-threat-mitigation` |
+| Memeriksa dan mengisolasi OLT | `isp-threat-mitigation` |
 | Mempercepat patching RouterOS | `isp-threat-mitigation` |
 | Perangkat tidak bisa dipatch, atau mati setelah pembaruan | `isp-threat-mitigation` |
 | Melapor ke BSSN atau mengusulkan advisory | `isp-bssn-report` |
@@ -116,12 +117,19 @@ Contoh dengan data buatan:
 | --- | --- | --- | --- | --- |
 | border-1 | 7.19.5 | INDIKASI DISUSUPI | 1 | Log memuat user yang dibuat lewat pola serangan MikroTrick |
 | pop-2 | 6.49.10 | RENTAN DAN TERBUKA | 1 | Terkena celah SSH yang sudah dieksploitasi, SSH terbuka ke publik |
-| olt-1 | 1.2 | BELUM DIPERIKSA | ? | Bukan MikroTik, perlu dicek ke vendor |
+| olt-1 | ? | BELUM DIPERIKSA | ? | Salinan CLI OLT belum ada |
 | pop-4 | ? | BELUM DIPERIKSA | ? | SSH ditolak |
 | bras-3 | 7.25.2 | TANPA TEMUAN | 3 | - |
 
 Perangkat yang gagal diperiksa tetap ditampilkan supaya tidak dikira aman.
 Panduannya: [sapuan-jaringan.md](isp-threat-mitigation/references/sapuan-jaringan.md).
+
+### OLT
+
+Mencakup ZTE, FiberHome, Huawei, C-Data, BDCOM, Global, HSGQ, Hioso, ZIMMLINK,
+dan V-SOL, dengan tingkat dukungan berbeda. Agent menilai salinan versi dan
+konfigurasi yang disimpan operator, lalu memandu isolasi jaringan manajemennya.
+Panduan: [olt.md](isp-threat-mitigation/references/olt.md).
 
 ### Patching, dan bila tidak bisa dipatch
 

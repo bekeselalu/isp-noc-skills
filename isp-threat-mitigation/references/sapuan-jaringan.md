@@ -9,7 +9,7 @@ Isi `templates/inventaris.csv`. Kolom penting:
 
 | Kolom | Isi |
 | --- | --- |
-| `vendor` | `mikrotik` untuk pemeriksaan otomatis; selain itu diperiksa manual |
+| `vendor` | `mikrotik` untuk pemeriksaan otomatis; merek OLT di `olt.md`; selain itu manual |
 | `ip_publik` | Semua IP publik perangkat, dipisah `;` |
 | `inti_atau_banyak_pelanggan` | `ya` atau `tidak` |
 | `dieksploitasi` | Untuk non-MikroTik: `ya` bila versinya ada di KEV |
@@ -95,7 +95,9 @@ Beri tahu pelanggan lewat kanal resmi; jangan masuk ke perangkat milik mereka.
 
 ## Perangkat selain MikroTik
 
-OLT, switch, server, dan firewall tampil sebagai `BELUM DIPERIKSA` sampai
+OLT: simpan salinan CLI-nya lalu rekap menilainya otomatis, lihat `olt.md`.
+
+Switch, server, dan firewall tampil sebagai `BELUM DIPERIKSA` sampai
 operator memeriksanya. Cocokkan versi dengan advisory vendor
 (`triase-cve.md`), periksa akun dan log, lalu catat hasilnya di laporan.
 Port publiknya tetap dinilai otomatis bila `ip_publik` diisi.

@@ -31,6 +31,13 @@ Hasilnya satu tabel: perangkat, status, prioritas, bukti, dan PIC. Panduan
 lengkap ada di `references/sapuan-jaringan.md`. Pengumpulan otomatis baru
 mendukung MikroTik; perangkat lain tampil sebagai `BELUM DIPERIKSA`.
 
+## Patching
+
+Agent bisa membuat rencana, mengeksekusi baris yang disetujui operator, dan
+memverifikasi layanan sesudahnya. Panduan: `references/patching-agent.md`.
+Perangkat yang tidak bisa dipatch atau mati setelah pembaruan ditangani lewat
+`references/tanpa-patch.md`.
+
 ## Skrip satuan
 
 Hanya butuh Python 3:

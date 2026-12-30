@@ -21,6 +21,8 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | Menutup Winbox, SSH, API, atau WebFig dari internet | `isp-threat-mitigation` |
 | Ada imbauan CVE baru dari BSSN, Komdigi, atau vendor | `isp-threat-mitigation` |
 | Curiga router disusupi | `isp-threat-mitigation` |
+| Mempercepat patching RouterOS | `isp-threat-mitigation` |
+| Perangkat tidak bisa dipatch, atau mati setelah pembaruan | `isp-threat-mitigation` |
 | Melapor ke BSSN atau mengusulkan advisory | `isp-bssn-report` |
 
 Ketiganya bisa dipasang bersamaan. Bila belum yakin mulai dari mana, periksa
@@ -121,10 +123,24 @@ Contoh dengan data buatan:
 Perangkat yang gagal diperiksa tetap ditampilkan supaya tidak dikira aman.
 Panduannya: [sapuan-jaringan.md](isp-threat-mitigation/references/sapuan-jaringan.md).
 
+### Patching, dan bila tidak bisa dipatch
+
+Agent menyusun rencana, operator menyetujui per perangkat, lalu agent memasang
+pembaruan satu per satu dan berhenti pada kegagalan pertama.
+
+| Jalur | Yang dilakukan |
+| --- | --- |
+| PATCH | Perbarui, tunggu router kembali, bandingkan PPPoE, BGP, dan antarmuka |
+| KOMPENSASI | Tidak bisa dipatch: matikan layanan rentan, batasi akses, isolasi, catat pengecualian |
+| INSIDEN | Ada tanda penyusupan: amankan bukti, jangan dipatch dulu |
+| PULIHKAN | Tidak jalan: alihkan layanan, konsol, partisi cadangan, atau Netinstall |
+
+Panduan: [patching](isp-threat-mitigation/references/patching-agent.md) dan
+[tanpa patch](isp-threat-mitigation/references/tanpa-patch.md).
+
 ### Coba tanpa AI agent
 
-Skrip hanya butuh Python 3 (dan `ssh` untuk mengumpulkan bukti) serta tidak
-mengubah konfigurasi apa pun:
+Dua skrip ini hanya butuh Python 3 dan tidak mengubah konfigurasi apa pun:
 
 ```
 cd isp-threat-mitigation
@@ -167,7 +183,7 @@ Rincian tiap skill ada di README masing-masing:
 | Bagian | Status |
 | --- | --- |
 | Skrip Python `isp-threat-mitigation` dan `isp-bssn-report` | Diuji dengan data buatan dan router simulasi |
-| Perintah router dan firewall | **Belum diuji di perangkat nyata** |
+| Perintah router, firewall, dan patching | **Belum diuji di perangkat nyata** |
 | Versi minimum RouterOS | Per 30 Desember 2026, cek ulang ke [MikroTik](https://mikrotik.com/supportsec) |
 | Kontak BSSN dan Komdigi | Belum diverifikasi, cocokkan dengan surat resminya |
 

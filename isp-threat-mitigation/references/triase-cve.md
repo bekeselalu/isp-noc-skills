@@ -57,6 +57,8 @@ OLT tidak disebut, tetapi tetap harus dicek ke vendornya.
 
 ## Urutan patch
 
+Eksekusi oleh agent: `patching-agent.md`. Tidak bisa dipatch: `tanpa-patch.md`.
+
 1. Salin bukti dan backup ke luar perangkat.
 2. Batasi akses manajemen.
 3. Pastikan ruang disk, arsitektur paket, dan jalur kembali ke versi lama.

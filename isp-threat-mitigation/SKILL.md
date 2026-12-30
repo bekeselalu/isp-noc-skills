@@ -1,6 +1,6 @@
 ---
 name: isp-threat-mitigation
-description: Mitigasi ancaman siber di jaringan ISP sendiri - cek port yang terbuka ke publik, pasang firewall penutup akses manajemen (MikroTik IPv4/IPv6, server Linux), triase CVE yang sudah dieksploitasi (KEV), periksa tanda router disusupi, amankan bukti, dan susun laporan insiden ke BSSN serta CSIRT Sektor TIK. Bisa menyapu seluruh perangkat ISP dan menunjuk perangkat mana yang terdampak. Gunakan saat operator ISP meminta mitigasi awal seluruh jaringan, mencari perangkat mana yang terdampak, cek port terbuka, tutup Winbox/SSH/API dari internet, cek versi RouterOS rentan, cek router kena hack, tindak lanjut imbauan BSSN/Komdigi, atau lapor insiden siber.
+description: Mitigasi ancaman siber di jaringan ISP sendiri - cek port yang terbuka ke publik, pasang firewall penutup akses manajemen (MikroTik IPv4/IPv6, server Linux), triase CVE yang sudah dieksploitasi (KEV), periksa tanda router disusupi, amankan bukti, dan susun laporan insiden ke BSSN serta CSIRT Sektor TIK. Bisa menyapu seluruh perangkat ISP dan menunjuk perangkat mana yang terdampak. Gunakan saat operator ISP meminta mitigasi awal seluruh jaringan, mencari perangkat mana yang terdampak, cek port terbuka, tutup Winbox/SSH/API dari internet, cek versi RouterOS rentan, cek router kena hack, patching atau upgrade RouterOS, menangani perangkat yang tidak bisa dipatch atau mati setelah upgrade, tindak lanjut imbauan BSSN/Komdigi, atau lapor insiden siber.
 ---
 
 # ISP Threat Mitigation
@@ -60,7 +60,8 @@ yang berstatus `INDIKASI DISUSUPI`. Selalu laporkan juga perangkat yang
 | 4. Amankan bukti | Salin log dan konfigurasi ke luar perangkat | `references/deteksi-kompromi.md` |
 | 5. Periksa penyusupan | Akun, script, scheduler, tunnel, log | `references/deteksi-kompromi.md` |
 | 6. Batasi akses | Batasi layanan, pasang firewall | `references/firewall-mikrotik.md`, `references/server-linux.md` |
-| 7. Patch | Upgrade di jendela pemeliharaan | `references/triase-cve.md` |
+| 7. Patch | Agent membuat rencana, operator menyetujui, agent mengeksekusi | `references/patching-agent.md` |
+| 7b. Tidak bisa dipatch atau tidak jalan | Parameter pengganti atau pemulihan | `references/tanpa-patch.md` |
 | 8. Periksa ulang | Ulangi langkah 2 dan 5, ganti kredensial bila perlu | |
 | 9. Catat dan lapor | Status 8 langkah; laporan insiden bila ada indikasi | `references/pelaporan-insiden.md` |
 
@@ -73,7 +74,8 @@ disalin), jadwalkan patch kemudian.
 | --- | --- |
 | Pindai prefix sendiri, perintah `print`, analisis export | Boleh langsung |
 | Batasi alamat layanan, aturan mode hitung | Persetujuan per perangkat |
-| Aturan `drop`, upgrade, ganti kredensial | Persetujuan per perangkat, jendela pemeliharaan, operator siaga |
+| Upgrade | Baris rencana disetujui operator (boleh beberapa perangkat sekaligus), jendela pemeliharaan, operator siaga |
+| Aturan `drop`, ganti kredensial | Persetujuan per perangkat, jendela pemeliharaan, operator siaga |
 | Isolasi perangkat, factory reset, Netinstall | Keputusan operator; sebutkan layanan dan jumlah pelanggan yang terputus |
 | Mengirim laporan ke BSSN, Komdigi, atau pelanggan | Operator yang mengirim |
 
@@ -86,6 +88,8 @@ disalin), jadwalkan patch kemudian.
 - `scripts/cek_port_publik.py`: cek port TCP pada IP sendiri. Hanya Python 3,
   tanpa nmap dan tanpa root. Kode keluar 1 bila ada port di luar daftar izin,
   sehingga bisa dijadwalkan.
+- `scripts/patch_mikrotik.py`: buat rencana patch, lalu jalankan baris yang
+  disetujui operator. Berhenti pada kegagalan pertama.
 - `scripts/audit_export_mikrotik.py`: baca berkas `/export`, log, dan daftar
   user secara offline. Tidak menyentuh router.
 - `data/routeros-minimum.json`: versi minimum dan sumbernya. **Data ini cepat

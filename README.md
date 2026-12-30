@@ -299,6 +299,22 @@ Rincian tiap skill ada di README masing-masing:
 [isp-threat-mitigation](isp-threat-mitigation/README.md), dan
 [isp-bssn-report](isp-bssn-report/README.md).
 
+## Materi acuan
+
+[Kewaspadaan Ancaman Siber bagi Penyelenggara Jasa Internet dan Pengelola
+Alamat IP](https://drive.google.com/file/d/1dryfnDA6MKNqTX4CD0H-u31OqMz_U3hF/view)
+(PDF, 13 halaman). Paparan Direktorat Keamanan Siber dan Sandi TIK, Media, dan
+Transportasi BSSN pada sosialisasi APJII, 30 Desember 2026. Berkas dibagikan
+oleh Humas APJII; hak atas materi tetap pada pemiliknya.
+
+| Halaman | Isi | Diterapkan di |
+| --- | --- | --- |
+| 2, 5, 6 | Langkah segera dan produk rawan | [triase-cve.md](isp-threat-mitigation/references/triase-cve.md) |
+| 7 | Penentuan prioritas | [triase-cve.md](isp-threat-mitigation/references/triase-cve.md) |
+| 8 | Pemeriksaan setelah patching | [deteksi-kompromi.md](isp-threat-mitigation/references/deteksi-kompromi.md) |
+| 9 | Delapan langkah imbauan Komdigi | [tindak-lanjut-8-langkah.md](isp-threat-mitigation/templates/tindak-lanjut-8-langkah.md) |
+| 10, 11 | Kesiapan NOC dan pelaporan insiden | [pelaporan-insiden.md](isp-threat-mitigation/references/pelaporan-insiden.md), [isp-bssn-report](isp-bssn-report/) |
+
 ## Status pengujian
 
 | Bagian | Status |

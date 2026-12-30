@@ -1,7 +1,5 @@
 # isp-noc-skills
 
-[![Uji skrip](https://github.com/bekeselalu/isp-noc-skills/actions/workflows/uji.yml/badge.svg)](https://github.com/bekeselalu/isp-noc-skills/actions/workflows/uji.yml)
-
 Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 (berisi `SKILL.md` beserta referensi, skrip, dan templatnya).
 

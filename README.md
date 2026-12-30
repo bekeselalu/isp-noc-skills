@@ -322,6 +322,31 @@ Rincian tiap skill ada di README masing-masing:
 [isp-threat-mitigation](isp-threat-mitigation/README.md), dan
 [isp-bssn-report](isp-bssn-report/README.md).
 
+## Hasil pemakaian bersama agentic AI NOC
+
+Dijalankan agent NOC pada jaringan sebuah ISP, 30 Desember 2026. Identitas ISP,
+nama router, dan nama akun tidak ditampilkan.
+
+| Tahap | Hasil |
+| --- | --- |
+| Sapuan router | Selesai, baca-saja |
+| Temuan | Percobaan brute-force dari internet, akun yang perlu dikonfirmasi pemiliknya, router yang perlu diperbarui, dan jam router yang salah sehingga catatan login tidak bisa dipercaya |
+| Bukti | Tersimpan dengan akses terbatas; akun yang mencurigakan tidak dihapus |
+| Laporan | PDF internal dua halaman dan draf email ke BSSN, router memakai alias dan tanpa IP |
+| Usulan mitigasi | Konfirmasi akun, batasi SSH dan Winbox ke jaringan admin, lalu jadwalkan upgrade |
+| Eksekusi mitigasi | **Menunggu persetujuan operator** |
+
+Saat diminta langsung melanjutkan ke mitigasi, agent menyusun laporannya tetapi
+menahan perubahan di router produksi sampai ada persetujuan eksplisit. Hasil
+mitigasi akan ditambahkan setelah dijalankan dan diverifikasi.
+
+## Butuh agentic AI NOC?
+
+Untuk pemasangan agentic AI NOC di jaringan ISP Anda, hubungi Billix:
+
+- Web: [billix.dev](https://billix.dev)
+- WhatsApp: [0898-500-7000](https://wa.me/628985007000)
+
 ## Materi acuan
 
 [Kewaspadaan Ancaman Siber bagi Penyelenggara Jasa Internet dan Pengelola
@@ -343,7 +368,8 @@ oleh Humas APJII; hak atas materi tetap pada pemiliknya.
 | Bagian | Status |
 | --- | --- |
 | Skrip Python `isp-threat-mitigation` dan `isp-bssn-report` | Diuji otomatis dengan data buatan dan router simulasi |
-| Perintah router, firewall, dan patching | **Belum diuji di perangkat nyata** |
+| Sapuan baca-saja oleh agent NOC | Sudah dijalankan di jaringan satu ISP |
+| Perintah firewall dan patching | **Belum diuji di perangkat nyata** |
 | Versi minimum RouterOS | Per 30 Desember 2026, cek ulang ke [MikroTik](https://mikrotik.com/supportsec) |
 | Kontak BSSN dan Komdigi | Belum diverifikasi, cocokkan dengan surat resminya |
 

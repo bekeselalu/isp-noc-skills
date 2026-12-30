@@ -341,6 +341,13 @@ nama router, dan nama akun tidak ditampilkan.
 Tangkapan layar asli dari grup NOC. Nama router, akun, orang, ISP, dan lokasi
 berkas ditutup.
 
+### Contoh laporan yang dihasilkan
+
+Versi publik dari laporan agent, dirapikan. Identitas, nama router, akun, IP, dan
+angka rinci ditutup: [unduh PDF](docs/contoh/laporan-sapuan-disamarkan.pdf).
+
+<img src="docs/img/06-laporan-1.png" width="420" alt="Laporan sapuan halaman 1: ringkasan, lingkup, dan temuan per jenis"> <img src="docs/img/07-laporan-2.png" width="420" alt="Laporan sapuan halaman 2: tindakan yang diusulkan dan status">
+
 Saat diminta langsung melanjutkan ke mitigasi, agent menyusun laporannya tetapi
 menahan perubahan di router produksi sampai ada persetujuan eksplisit. Hasil
 mitigasi akan ditambahkan setelah dijalankan dan diverifikasi.

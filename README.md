@@ -1,5 +1,7 @@
 # isp-noc-skills
 
+[![Uji skrip](https://github.com/bekeselalu/isp-noc-skills/actions/workflows/uji.yml/badge.svg)](https://github.com/bekeselalu/isp-noc-skills/actions/workflows/uji.yml)
+
 Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 (berisi `SKILL.md` beserta referensi, skrip, dan templatnya).
 
@@ -19,6 +21,7 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | Mencari perangkat mana yang terdampak di seluruh jaringan | `isp-threat-mitigation` |
 | Mengetahui port apa saja yang terbuka ke publik | `isp-threat-mitigation` |
 | Menutup Winbox, SSH, API, atau WebFig dari internet | `isp-threat-mitigation` |
+| Sapuan harian yang memberi tahu bila ada perubahan | `isp-threat-mitigation` |
 | Ada imbauan CVE baru dari BSSN, Komdigi, atau vendor | `isp-threat-mitigation` |
 | Curiga router disusupi | `isp-threat-mitigation` |
 | Memeriksa dan mengisolasi OLT | `isp-threat-mitigation` |
@@ -123,6 +126,20 @@ Contoh dengan data buatan:
 
 Perangkat yang gagal diperiksa tetap ditampilkan supaya tidak dikira aman.
 Panduannya: [sapuan-jaringan.md](isp-threat-mitigation/references/sapuan-jaringan.md).
+
+### Sapuan harian
+
+Dijalankan lewat cron. Pesan hanya muncul bila ada perubahan, misalnya:
+
+```text
+PERUBAHAN SEJAK SAPUAN TERAKHIR
+pop-2: USER BARU 'tamu'
+pop-2: konfigurasi berubah (4 baris); cocokkan dengan catatan perubahan
+```
+
+CVE baru dari KEV CISA dan MikroTik ikut dicek. Ini pemeriksaan berkala, bukan
+alarm waktu nyata. Panduan:
+[pemantauan-rutin.md](isp-threat-mitigation/references/pemantauan-rutin.md).
 
 ### OLT
 
@@ -327,7 +344,7 @@ oleh Humas APJII; hak atas materi tetap pada pemiliknya.
 
 | Bagian | Status |
 | --- | --- |
-| Skrip Python `isp-threat-mitigation` dan `isp-bssn-report` | Diuji dengan data buatan dan router simulasi |
+| Skrip Python `isp-threat-mitigation` dan `isp-bssn-report` | Diuji otomatis dengan data buatan dan router simulasi |
 | Perintah router, firewall, dan patching | **Belum diuji di perangkat nyata** |
 | Versi minimum RouterOS | Per 30 Desember 2026, cek ulang ke [MikroTik](https://mikrotik.com/supportsec) |
 | Kontak BSSN dan Komdigi | Belum diverifikasi, cocokkan dengan surat resminya |

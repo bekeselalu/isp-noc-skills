@@ -32,6 +32,12 @@ lengkap ada di `references/sapuan-jaringan.md`. Pengumpulan otomatis baru
 mendukung MikroTik. OLT dinilai dari salinan CLI (`references/olt.md`). Perangkat
 lain tampil sebagai `BELUM DIPERIKSA`.
 
+## Sapuan harian
+
+`scripts/sapuan_harian.sh` mengulang sapuan lewat cron dan melapor hanya bila ada
+user baru, konfigurasi berubah, port baru, atau CVE baru. Panduan:
+`references/pemantauan-rutin.md`.
+
 ## Patching
 
 Agent bisa membuat rencana, mengeksekusi baris yang disetujui operator, dan

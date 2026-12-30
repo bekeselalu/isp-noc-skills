@@ -90,6 +90,9 @@ disalin), jadwalkan patch kemudian.
   sehingga bisa dijadwalkan.
 - `scripts/patch_mikrotik.py`: buat rencana patch, lalu jalankan baris yang
   disetujui operator. Berhenti pada kegagalan pertama.
+- `scripts/sapuan_harian.sh`: sapuan terjadwal, melapor hanya bila ada
+  perubahan. Memakai `bandingkan_sapuan.py` dan `cek_advisory.py`. Lihat
+  `references/pemantauan-rutin.md`.
 - `scripts/audit_olt.py`: audit offline salinan CLI OLT, dan daftar perintah
   baca per merek (`--daftar`).
 - `scripts/audit_export_mikrotik.py`: baca berkas `/export`, log, dan daftar

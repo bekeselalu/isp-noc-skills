@@ -211,7 +211,9 @@ def main():
                             "; ".join(t["temuan"] for t in h["temuan"]), "; ".join(h["belum"]), h["pic"]])
     if a.json:
         data = {"perangkat": [{k: h[k] for k in ("nama", "peran", "versi", "status", "prioritas",
-                                                 "temuan", "belum")} for h in hasil]}
+                                                 "temuan", "belum")}
+                              | {"user": sorted(h["user"])} for h in hasil],
+                "port_asing": [f"{p['ip']} tcp/{p['port']}" for p in asing]}
         Path(a.json).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(teks)
     sys.exit(1 if asing or any(h["status"] in STATUS[:4] for h in hasil) else 0)

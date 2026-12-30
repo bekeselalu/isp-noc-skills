@@ -70,6 +70,8 @@ Batasi aksesnya dulu.
 
 ## Pantauan rutin
 
+KEV dan MikroTik bisa dicek otomatis: `pemantauan-rutin.md`.
+
 Minimal mingguan: imbauan BSSN (`idsirtii.bssn.go.id/publications/advisories`),
 KEV CISA, MikroTik, dan vendor OLT. Catat hasil pencocokan, termasuk "tidak
 terdampak".

@@ -1,0 +1,23 @@
+name: Uji skrip
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      # Sumber luar bisa berubah atau tidak terjangkau, jadi tidak menggagalkan uji.
+      - name: Cek sumber advisory
+        continue-on-error: true
+        run: python isp-threat-mitigation/scripts/cek_advisory.py --status /tmp/status.json || test $? -eq 1
+      - run: bash -n isp-threat-mitigation/scripts/sapuan_harian.sh

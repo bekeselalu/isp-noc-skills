@@ -336,6 +336,11 @@ nama router, dan nama akun tidak ditampilkan.
 | Usulan mitigasi | Konfirmasi akun, batasi SSH dan Winbox ke jaringan admin, lalu jadwalkan upgrade |
 | Eksekusi mitigasi | **Menunggu persetujuan operator** |
 
+<img src="docs/img/05-agent-noc.png" width="520" alt="Percakapan dengan agent NOC: agent menyampaikan usulan, menyusun laporan, dan menahan mitigasi sampai ada persetujuan eksplisit">
+
+Tangkapan layar asli dari grup NOC. Nama router, akun, orang, ISP, dan lokasi
+berkas ditutup.
+
 Saat diminta langsung melanjutkan ke mitigasi, agent menyusun laporannya tetapi
 menahan perubahan di router produksi sampai ada persetujuan eksplisit. Hasil
 mitigasi akan ditambahkan setelah dijalankan dan diverifikasi.

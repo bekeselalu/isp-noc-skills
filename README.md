@@ -8,7 +8,22 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | [isp-member-hardening](isp-member-hardening/) | Audit dan hardening jaringan ISP di level anggota IX: anti-spoofing, amplifier DDoS, akses manajemen, BGP/RPKI, RTBH |
 | [isp-threat-mitigation](isp-threat-mitigation/) | Mitigasi ancaman siber: cek port terbuka ke publik, firewall akses manajemen, triase CVE, deteksi router disusupi, laporan insiden BSSN/Komdigi |
 
-## Simulasi: apa yang sebenarnya dikerjakan skill ini
+## Pilih skill yang mana
+
+| Kebutuhan | Skill |
+| --- | --- |
+| Memenuhi checklist keamanan anggota IX secara menyeluruh | `isp-member-hardening` |
+| Jaringan dipakai menyerang pihak lain (spoofing, amplifier) | `isp-member-hardening` |
+| Menghadapi DDoS, menyiapkan blackhole, merapikan BGP/RPKI | `isp-member-hardening` |
+| Mengetahui port apa saja yang terbuka ke publik | `isp-threat-mitigation` |
+| Menutup Winbox, SSH, API, atau WebFig dari internet | `isp-threat-mitigation` |
+| Ada imbauan CVE baru dari BSSN, Komdigi, atau vendor | `isp-threat-mitigation` |
+| Curiga router disusupi, atau perlu melapor insiden | `isp-threat-mitigation` |
+
+Keduanya bisa dipasang bersamaan. Bila belum yakin mulai dari mana, periksa
+port yang terbuka dan tanda penyusupan dulu dengan `isp-threat-mitigation`.
+
+## Simulasi: isp-member-hardening
 
 Bagian ini untuk pemilik ISP yang ingin paham gambaran besarnya tanpa membaca
 perintah router.
@@ -55,15 +70,82 @@ Ilustrasi dengan ISP fiktif, bukan hasil audit nyata.
 > jumlah pelanggan aktif tidak berubah, port Winbox tertutup dari luar.
 > Penjaga rollback dicabut.
 
+## Simulasi: isp-threat-mitigation
+
+![Alur mitigasi ancaman](docs/img/04-alur-mitigasi.svg)
+
+Skill ini mengikuti paparan BSSN untuk ISP dan pengelola alamat IP, 30 Desember
+2026. Isinya: cek port publik, firewall MikroTik IPv4/IPv6 dan server Linux,
+triase CVE, pemeriksaan penyusupan, serta templat laporan insiden ke BSSN dan
+CSIRT Sektor TIK.
+
+### Contoh percakapan
+
+Ilustrasi dengan ISP fiktif, bukan hasil audit nyata.
+
+> **Operator:** Cek port yang terbuka ke publik di IP kita.
+>
+> **Agent:** 12 IP diperiksa, 2 port di luar daftar izin:
+> 1. border-2: Winbox (8291) terbuka. RouterOS di bawah versi minimum.
+>    Prioritas 1.
+> 2. Server monitoring: PostgreSQL (5432) terbuka. Prioritas ditentukan
+>    setelah versinya dicek.
+>
+> Sebelum menutup Winbox, saya perlu menyalin log dan memeriksa tanda
+> penyusupan di border-2. Kedua langkah itu tidak mengubah konfigurasi.
+>
+> **Operator:** Lanjutkan.
+>
+> **Agent:** Bukti tersimpan. Ada user `ops` yang tidak tercantum di
+> inventaris. Saya berhenti di sini dan tidak mengubah apa pun. Mohon pastikan
+> pemilik akun itu. Bila tidak dikenal, saya sarankan isolasi border-2; draf
+> laporan awal untuk BSSN sudah saya siapkan untuk Anda tinjau.
+
+### Coba tanpa AI agent
+
+Kedua skrip hanya butuh Python 3 dan tidak mengubah apa pun:
+
+```
+cd isp-threat-mitigation
+
+# dari luar jaringan; target.txt berisi IP milik sendiri, satu per baris
+python3 scripts/cek_port_publik.py --target-file target.txt --saya-pemilik-target
+
+# dari berkas export dan log router, tanpa terhubung ke router
+python3 scripts/audit_export_mikrotik.py --export router.rsc --log log.txt
+```
+
+Jangan mengunggah export, log, atau hasil pindai ke repo atau grup publik.
+
 ## Cara pakai
 
-Salin folder skill yang diinginkan ke direktori skill agent Anda, lalu ikuti
-README di dalam folder tersebut.
+1. Unduh repo: `git clone https://github.com/bekeselalu/isp-noc-skills`
+2. Salin folder skill yang diinginkan ke direktori skill agent Anda.
+3. Isi inventaris perangkat dari folder `templates/` skill tersebut.
+4. Mulai dari audit. Tinjau temuannya sebelum menyetujui perubahan.
+
+Rincian tiap skill ada di README masing-masing:
+[isp-member-hardening](isp-member-hardening/README.md) dan
+[isp-threat-mitigation](isp-threat-mitigation/README.md).
+
+## Status pengujian
+
+| Bagian | Status |
+| --- | --- |
+| Skrip Python `isp-threat-mitigation` | Diuji dengan data buatan |
+| Perintah router dan firewall | **Belum diuji di perangkat nyata** |
+| Versi minimum RouterOS | Per 30 Desember 2026, cek ulang ke [MikroTik](https://mikrotik.com/supportsec) |
+| Kontak BSSN dan Komdigi | Disalin dari paparan, cocokkan dengan surat resminya |
+
+Menemukan perintah yang keliru? Buka
+[issue](https://github.com/bekeselalu/isp-noc-skills/issues) dengan model dan
+versi OS-nya, tanpa IP, kredensial, atau data pelanggan.
 
 ## Peringatan
 
-Contoh perintah disusun dari dokumentasi vendor dan belum diuji di setiap
-versi perangkat. Uji di lab atau di router paling tidak kritis lebih dulu.
-Skill hanya boleh dipakai pada perangkat dan prefix milik sendiri.
+Contoh perintah disusun dari dokumentasi vendor. Uji di lab atau di router
+paling tidak kritis lebih dulu; aturan firewall yang keliru bisa mengunci
+akses. Skill hanya boleh dipakai pada perangkat dan prefix milik sendiri.
 
-Ini karya komunitas, bukan dokumen resmi asosiasi mana pun.
+Ini karya komunitas, bukan dokumen resmi BSSN, Komdigi, atau
+asosiasi mana pun.

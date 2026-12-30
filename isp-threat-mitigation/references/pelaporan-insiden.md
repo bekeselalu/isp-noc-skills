@@ -11,6 +11,9 @@ aslinya dan mengujinya sebelum dibutuhkan.
 | Nasional CSIRT BSSN (Bantuan70) | +62 811 1065 2018, bantuanlayanan70@bssn.go.id |
 | CSIRT Sektor TIK Komdigi | ict-csirt@komdigi.go.id |
 
+Untuk menyusun email laporan beserta cara mengatasinya, pakai skill
+`isp-bssn-report`.
+
 ## Alur
 
 1. **Deteksi**: penyusupan, gangguan, atau kerentanan yang belum bisa diperbaiki.

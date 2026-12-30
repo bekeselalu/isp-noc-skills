@@ -7,6 +7,7 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | --- | --- |
 | [isp-member-hardening](isp-member-hardening/) | Audit dan hardening jaringan ISP di level anggota IX: anti-spoofing, amplifier DDoS, akses manajemen, BGP/RPKI, RTBH |
 | [isp-threat-mitigation](isp-threat-mitigation/) | Mitigasi awal seluruh jaringan: temukan perangkat yang terdampak, cek port terbuka ke publik, firewall akses manajemen, triase CVE, deteksi router disusupi, laporan insiden BSSN/Komdigi |
+| [isp-bssn-report](isp-bssn-report/) | Susun draf email laporan ke BSSN beserta cara mengatasinya, dan usulan advisory tanpa identitas ISP |
 
 ## Pilih skill yang mana
 
@@ -19,9 +20,10 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | Mengetahui port apa saja yang terbuka ke publik | `isp-threat-mitigation` |
 | Menutup Winbox, SSH, API, atau WebFig dari internet | `isp-threat-mitigation` |
 | Ada imbauan CVE baru dari BSSN, Komdigi, atau vendor | `isp-threat-mitigation` |
-| Curiga router disusupi, atau perlu melapor insiden | `isp-threat-mitigation` |
+| Curiga router disusupi | `isp-threat-mitigation` |
+| Melapor ke BSSN atau mengusulkan advisory | `isp-bssn-report` |
 
-Keduanya bisa dipasang bersamaan. Bila belum yakin mulai dari mana, periksa
+Ketiganya bisa dipasang bersamaan. Bila belum yakin mulai dari mana, periksa
 port yang terbuka dan tanda penyusupan dulu dengan `isp-threat-mitigation`.
 
 ## Simulasi: isp-member-hardening
@@ -136,6 +138,18 @@ python3 scripts/audit_export_mikrotik.py --export router.rsc --log log.txt
 
 Jangan mengunggah export, log, atau hasil pindai ke repo atau grup publik.
 
+## Simulasi: isp-bssn-report
+
+Hasil sapuan jaringan diubah menjadi draf email ke dit.ksstikmt@bssn.go.id:
+
+1. **Laporan**: perangkat terdampak dengan nama samaran, risiko, cara mengatasi,
+   dan status penanganan.
+2. **Usulan advisory**: cara mengatasi yang sama tanpa identitas ISP, untuk
+   ditinjau BSSN. Yang terbit resmi hanya yang dimuat BSSN di
+   [laman advisory](https://idsirtii.bssn.go.id/publications/advisories).
+
+Skill ini tidak mengirim email. Operator melengkapi, meninjau, lalu mengirim.
+
 ## Cara pakai
 
 1. Unduh repo: `git clone https://github.com/bekeselalu/isp-noc-skills`
@@ -144,17 +158,18 @@ Jangan mengunggah export, log, atau hasil pindai ke repo atau grup publik.
 4. Mulai dari audit. Tinjau temuannya sebelum menyetujui perubahan.
 
 Rincian tiap skill ada di README masing-masing:
-[isp-member-hardening](isp-member-hardening/README.md) dan
-[isp-threat-mitigation](isp-threat-mitigation/README.md).
+[isp-member-hardening](isp-member-hardening/README.md),
+[isp-threat-mitigation](isp-threat-mitigation/README.md), dan
+[isp-bssn-report](isp-bssn-report/README.md).
 
 ## Status pengujian
 
 | Bagian | Status |
 | --- | --- |
-| Skrip Python `isp-threat-mitigation` | Diuji dengan data buatan dan router simulasi |
+| Skrip Python `isp-threat-mitigation` dan `isp-bssn-report` | Diuji dengan data buatan dan router simulasi |
 | Perintah router dan firewall | **Belum diuji di perangkat nyata** |
 | Versi minimum RouterOS | Per 30 Desember 2026, cek ulang ke [MikroTik](https://mikrotik.com/supportsec) |
-| Kontak BSSN dan Komdigi | Disalin dari paparan, cocokkan dengan surat resminya |
+| Kontak BSSN dan Komdigi | Belum diverifikasi, cocokkan dengan surat resminya |
 
 Menemukan perintah yang keliru? Buka
 [issue](https://github.com/bekeselalu/isp-noc-skills/issues) dengan model dan

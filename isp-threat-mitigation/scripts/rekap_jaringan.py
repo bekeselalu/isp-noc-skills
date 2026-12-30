@@ -3,6 +3,7 @@
 
   python3 rekap_jaringan.py --inventaris inventaris.csv --bukti bukti-... \\
       [--port hasil.json] [--user-sah eka,audit,billing] [--out rekap.md] [--csv rekap.csv]
+      [--json rekap.json]
 
 --bukti : folder dari kumpulkan_bukti.py (satu subfolder per perangkat).
 --user-sah : semua nama user yang sah; user lain ditandai per perangkat.
@@ -166,6 +167,7 @@ def main():
     ap.add_argument("--user-sah", help="nama user sah di semua router, dipisah koma")
     ap.add_argument("--out", help="simpan rekap Markdown")
     ap.add_argument("--csv", help="simpan ringkasan CSV")
+    ap.add_argument("--json", help="simpan JSON untuk skill isp-bssn-report")
     a = ap.parse_args()
     bukti = Path(a.bukti)
     if not bukti.is_dir():
@@ -198,6 +200,10 @@ def main():
             for h in hasil:
                 w.writerow([h["nama"], h["peran"], h["versi"], h["status"], h["prioritas"],
                             "; ".join(t["temuan"] for t in h["temuan"]), "; ".join(h["belum"]), h["pic"]])
+    if a.json:
+        data = {"perangkat": [{k: h[k] for k in ("nama", "peran", "versi", "status", "prioritas",
+                                                 "temuan", "belum")} for h in hasil]}
+        Path(a.json).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(teks)
     sys.exit(1 if asing or any(h["status"] in STATUS[:4] for h in hasil) else 0)
 

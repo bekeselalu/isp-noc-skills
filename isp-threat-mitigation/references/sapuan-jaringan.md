@@ -50,7 +50,7 @@ python3 scripts/cek_port_publik.py --target-file target.txt \
 ```
 python3 scripts/rekap_jaringan.py --inventaris inventaris.csv --bukti bukti \
     --port hasil-port.json --user-sah eka,audit,billing \
-    --out rekap.md --csv rekap.csv
+    --out rekap.md --csv rekap.csv --json rekap.json
 ```
 
 Isi `--user-sah` dengan nama user yang memang dipakai. Penyerang bisa memakai

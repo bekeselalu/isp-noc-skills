@@ -1,0 +1,7 @@
+__pycache__/
+bukti*/
+inventaris.csv
+!isp-threat-mitigation/templates/inventaris.csv
+hasil*.json
+rekap*.md
+rekap*.csv

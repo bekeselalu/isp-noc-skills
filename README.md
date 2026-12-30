@@ -6,7 +6,7 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | Skill | Fungsi |
 | --- | --- |
 | [isp-member-hardening](isp-member-hardening/) | Audit dan hardening jaringan ISP di level anggota IX: anti-spoofing, amplifier DDoS, akses manajemen, BGP/RPKI, RTBH |
-| [isp-threat-mitigation](isp-threat-mitigation/) | Mitigasi ancaman siber: cek port terbuka ke publik, firewall akses manajemen, triase CVE, deteksi router disusupi, laporan insiden BSSN/Komdigi |
+| [isp-threat-mitigation](isp-threat-mitigation/) | Mitigasi awal seluruh jaringan: temukan perangkat yang terdampak, cek port terbuka ke publik, firewall akses manajemen, triase CVE, deteksi router disusupi, laporan insiden BSSN/Komdigi |
 
 ## Pilih skill yang mana
 
@@ -15,6 +15,7 @@ Kumpulan skill untuk AI agent NOC milik ISP. Tiap folder adalah satu skill
 | Memenuhi checklist keamanan anggota IX secara menyeluruh | `isp-member-hardening` |
 | Jaringan dipakai menyerang pihak lain (spoofing, amplifier) | `isp-member-hardening` |
 | Menghadapi DDoS, menyiapkan blackhole, merapikan BGP/RPKI | `isp-member-hardening` |
+| Mencari perangkat mana yang terdampak di seluruh jaringan | `isp-threat-mitigation` |
 | Mengetahui port apa saja yang terbuka ke publik | `isp-threat-mitigation` |
 | Menutup Winbox, SSH, API, atau WebFig dari internet | `isp-threat-mitigation` |
 | Ada imbauan CVE baru dari BSSN, Komdigi, atau vendor | `isp-threat-mitigation` |
@@ -101,9 +102,27 @@ Ilustrasi dengan ISP fiktif, bukan hasil audit nyata.
 > pemilik akun itu. Bila tidak dikenal, saya sarankan isolasi border-2; draf
 > laporan awal untuk BSSN sudah saya siapkan untuk Anda tinjau.
 
+### Menemukan perangkat yang terdampak
+
+Agent mengambil konfigurasi, log, dan daftar user dari semua MikroTik di
+inventaris (baca-saja), mengecek port dari luar, lalu membuat satu tabel.
+Contoh dengan data buatan:
+
+| Perangkat | Versi | Status | Prioritas | Temuan utama |
+| --- | --- | --- | --- | --- |
+| border-1 | 7.19.5 | INDIKASI DISUSUPI | 1 | Log memuat user yang dibuat lewat pola serangan MikroTrick |
+| pop-2 | 6.49.10 | RENTAN DAN TERBUKA | 1 | Terkena celah SSH yang sudah dieksploitasi, SSH terbuka ke publik |
+| olt-1 | 1.2 | BELUM DIPERIKSA | ? | Bukan MikroTik, perlu dicek ke vendor |
+| pop-4 | ? | BELUM DIPERIKSA | ? | SSH ditolak |
+| bras-3 | 7.25.2 | TANPA TEMUAN | 3 | - |
+
+Perangkat yang gagal diperiksa tetap ditampilkan supaya tidak dikira aman.
+Panduannya: [sapuan-jaringan.md](isp-threat-mitigation/references/sapuan-jaringan.md).
+
 ### Coba tanpa AI agent
 
-Kedua skrip hanya butuh Python 3 dan tidak mengubah apa pun:
+Skrip hanya butuh Python 3 (dan `ssh` untuk mengumpulkan bukti) serta tidak
+mengubah konfigurasi apa pun:
 
 ```
 cd isp-threat-mitigation
@@ -132,7 +151,7 @@ Rincian tiap skill ada di README masing-masing:
 
 | Bagian | Status |
 | --- | --- |
-| Skrip Python `isp-threat-mitigation` | Diuji dengan data buatan |
+| Skrip Python `isp-threat-mitigation` | Diuji dengan data buatan dan router simulasi |
 | Perintah router dan firewall | **Belum diuji di perangkat nyata** |
 | Versi minimum RouterOS | Per 30 Desember 2026, cek ulang ke [MikroTik](https://mikrotik.com/supportsec) |
 | Kontak BSSN dan Komdigi | Disalin dari paparan, cocokkan dengan surat resminya |

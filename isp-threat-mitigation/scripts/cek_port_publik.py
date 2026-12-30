@@ -144,7 +144,7 @@ def main():
     menjawab = len({i for i, _, s in hasil if s != "tanpa_jawaban"})
     laporan = {
         "waktu_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "jumlah_target": len(hosts), "target_menjawab": menjawab,
+        "jumlah_target": len(hosts), "target": hosts, "target_menjawab": menjawab,
         "port_dicek": ports, "terbuka": temuan, "tak_diizinkan": len(langgar),
     }
     if a.out:

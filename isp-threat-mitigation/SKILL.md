@@ -1,6 +1,6 @@
 ---
 name: isp-threat-mitigation
-description: Mitigasi ancaman siber di jaringan ISP sendiri - cek port yang terbuka ke publik, pasang firewall penutup akses manajemen (MikroTik IPv4/IPv6, server Linux), triase CVE yang sudah dieksploitasi (KEV), periksa tanda router disusupi, amankan bukti, dan susun laporan insiden ke BSSN serta CSIRT Sektor TIK. Gunakan saat operator ISP meminta cek port terbuka, tutup Winbox/SSH/API dari internet, cek versi RouterOS rentan, cek router kena hack, tindak lanjut imbauan BSSN/Komdigi, atau lapor insiden siber.
+description: Mitigasi ancaman siber di jaringan ISP sendiri - cek port yang terbuka ke publik, pasang firewall penutup akses manajemen (MikroTik IPv4/IPv6, server Linux), triase CVE yang sudah dieksploitasi (KEV), periksa tanda router disusupi, amankan bukti, dan susun laporan insiden ke BSSN serta CSIRT Sektor TIK. Bisa menyapu seluruh perangkat ISP dan menunjuk perangkat mana yang terdampak. Gunakan saat operator ISP meminta mitigasi awal seluruh jaringan, mencari perangkat mana yang terdampak, cek port terbuka, tutup Winbox/SSH/API dari internet, cek versi RouterOS rentan, cek router kena hack, tindak lanjut imbauan BSSN/Komdigi, atau lapor insiden siber.
 ---
 
 # ISP Threat Mitigation
@@ -33,7 +33,24 @@ Untuk anti-spoofing, amplifier, BGP/RPKI, dan RTBH pakai skill
 9. **Jangan mengeksploitasi.** Kerentanan dinilai dari versi dan paparan, bukan
    dengan mencoba exploit.
 
-## Alur kerja
+## Mode sapuan awal seluruh jaringan
+
+Pakai mode ini bila operator belum tahu perangkat mana yang bermasalah. Semua
+langkahnya baca-saja. Rinciannya di `references/sapuan-jaringan.md`.
+
+1. Lengkapi `templates/inventaris.csv` untuk **semua** perangkat, termasuk OLT,
+   switch, server, dan perangkat di POP kecil.
+2. `scripts/kumpulkan_bukti.py`: ambil konfigurasi, log, dan user dari tiap
+   MikroTik lewat SSH.
+3. `scripts/cek_port_publik.py` dari luar jaringan untuk semua IP publik.
+4. `scripts/rekap_jaringan.py`: satu tabel berisi perangkat terdampak, buktinya,
+   dan urutan penanganan.
+
+Setelah itu tangani perangkat satu per satu dengan alur di bawah, mulai dari
+yang berstatus `INDIKASI DISUSUPI`. Selalu laporkan juga perangkat yang
+`BELUM DIPERIKSA`; jangan menyebut jaringan aman selama masih ada.
+
+## Alur kerja per perangkat
 
 | Langkah | Yang dikerjakan | Baca |
 | --- | --- | --- |
@@ -62,6 +79,10 @@ disalin), jadwalkan patch kemudian.
 
 ## Alat bantu
 
+- `scripts/kumpulkan_bukti.py`: ambil bukti dari semua MikroTik di inventaris.
+  Hanya menjalankan perintah baca.
+- `scripts/rekap_jaringan.py`: gabungkan inventaris, bukti, dan hasil cek port
+  menjadi daftar perangkat terdampak.
 - `scripts/cek_port_publik.py`: cek port TCP pada IP sendiri. Hanya Python 3,
   tanpa nmap dan tanpa root. Kode keluar 1 bila ada port di luar daftar izin,
   sehingga bisa dijadwalkan.

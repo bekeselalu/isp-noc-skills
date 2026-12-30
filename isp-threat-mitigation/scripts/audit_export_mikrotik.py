@@ -161,6 +161,30 @@ def cek_export(teks, tambah):
             tambah("TINJAU", f"Tunnel {m.split()[-1]} '{p.get('name', '?')}'; konfirmasi pemiliknya")
 
 
+def periksa(export=None, log=None, user=None, perangkat=None):
+    """Periksa isi berkas (teks) dan kembalikan daftar temuan terurut."""
+    temuan = []
+
+    def tambah(tingkat, pesan):
+        temuan.append({"tingkat": tingkat, "temuan": pesan})
+
+    if export is not None:
+        cek_export(export, tambah)
+    if log is not None:
+        if not log.strip():
+            tambah("TINGGI", "Berkas log kosong; cari tahu alasannya")
+        for pola, arti in IOC_LOG:
+            n = len(re.findall(pola, log, re.IGNORECASE))
+            if n:
+                tambah("KRITIS", f"Log memuat {arti}: {n} kali")
+    if user is not None and re.search(r"(?<![\w.-])ops(?![\w.-])", user):
+        tambah("KRITIS", "User 'ops' ditemukan (indikator CERT Polska); konfirmasi pemiliknya")
+    if perangkat is not None and re.search(r"flagged:\s*yes", perangkat, re.IGNORECASE):
+        tambah("KRITIS", "device-mode berstatus flagged: yes")
+    temuan.sort(key=lambda t: URUT[t["tingkat"]])
+    return temuan
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -172,25 +196,7 @@ def main():
     if not (a.export or a.log or a.user):
         ap.error("beri minimal satu berkas")
 
-    temuan = []
-
-    def tambah(tingkat, pesan):
-        temuan.append({"tingkat": tingkat, "temuan": pesan})
-
-    if a.export:
-        cek_export(baca(a.export), tambah)
-    if a.log:
-        log = baca(a.log)
-        if not log.strip():
-            tambah("TINGGI", "Berkas log kosong; cari tahu alasannya")
-        for pola, arti in IOC_LOG:
-            n = len(re.findall(pola, log, re.IGNORECASE))
-            if n:
-                tambah("KRITIS", f"Log memuat {arti}: {n} kali")
-    if a.user and re.search(r"(?<![\w.-])ops(?![\w.-])", baca(a.user)):
-        tambah("KRITIS", "User 'ops' ditemukan (indikator CERT Polska); konfirmasi pemiliknya")
-
-    temuan.sort(key=lambda t: URUT[t["tingkat"]])
+    temuan = periksa(*(baca(p) if p else None for p in (a.export, a.log, a.user)))
     if a.json:
         print(json.dumps(temuan, indent=2, ensure_ascii=False))
     else:

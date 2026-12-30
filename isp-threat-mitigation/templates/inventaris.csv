@@ -1,2 +1,3 @@
-nama,peran,vendor_model,versi,ip_publik,inti_atau_banyak_pelanggan,dieksploitasi,terpapar,prioritas,pic,terakhir_dicek
-contoh-border-1,border,MikroTik CCR,7.x,203.0.113.1,ya,,,,,
+nama,peran,vendor,model,versi,ip_manajemen,port_ssh,ip_publik,inti_atau_banyak_pelanggan,dieksploitasi,pic
+contoh-border-1,border,mikrotik,CCR,,10.0.0.1,22,203.0.113.1;203.0.113.2,ya,,
+contoh-olt-1,olt,merek-olt,,1.2.3,10.0.0.20,,,ya,tidak,

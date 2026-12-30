@@ -7,6 +7,18 @@
     "https://mikrotik.com/supportsec/cve-2026-84411/",
     "https://mikrotik.com/supportsec/cve-2026-98432/"
   ],
-  "minimum_per_cabang": {"6.49": "6.49.23", "7.24": "7.24.6", "7.25": "7.25.1"},
-  "cabang_lebih_baru_dari": "7.25"
+  "minimum_per_cabang": {
+    "6.49": "6.49.23",
+    "7.24": "7.24.6",
+    "7.25": "7.25.1"
+  },
+  "cabang_lebih_baru_dari": "7.25",
+  "dieksploitasi_sebelum": {
+    "cve": "CVE-2026-67279",
+    "diperbaiki_di": {
+      "6.49": "6.49.21",
+      "7.23": "7.23.4",
+      "7.24": "7.24.2"
+    }
+  }
 }

@@ -37,7 +37,8 @@ Desember 2026: **7.25.1** (stable), **7.24.6** (long-term), **6.49.23** (v6).
 Daftar ini tidak lengkap dan cepat basi. Selalu buka
 <https://mikrotik.com/supportsec> saat audit.
 
-Audit offline: `python3 scripts/audit_export_mikrotik.py --export router.rsc`
+Untuk banyak router sekaligus pakai `sapuan-jaringan.md`. Audit satu router
+offline: `python3 scripts/audit_export_mikrotik.py --export router.rsc`
 
 ## Produk lain yang disebut dalam paparan BSSN
 

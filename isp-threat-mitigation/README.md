@@ -1,20 +1,39 @@
 # isp-threat-mitigation
 
-Skill untuk AI agent NOC milik ISP: cek port yang terbuka ke publik, tutup
+Skill untuk AI agent NOC milik ISP: sapu seluruh perangkat untuk menemukan mana
+yang terdampak, cek port yang terbuka ke publik, tutup
 celah dengan firewall, triase CVE, periksa tanda router disusupi, dan siapkan
 laporan insiden. Alurnya mengikuti paparan BSSN untuk ISP, 30 Desember 2026.
 
 ## Cara pakai
 
 1. Salin folder ini ke direktori skill agent Anda.
-2. Isi `templates/inventaris.csv`.
+2. Isi `templates/inventaris.csv` dengan semua perangkat.
 3. Contoh permintaan ke agent:
+   - "Sapu seluruh jaringan, perangkat mana saja yang terdampak?"
    - "Cek port yang terbuka ke publik di IP kita."
    - "Tutup akses Winbox dan SSH dari internet di router border-2."
    - "Periksa apakah router ini sudah disusupi."
    - "Buat laporan awal insiden untuk BSSN."
 
-Skrip hanya butuh Python 3:
+## Mencari perangkat yang terdampak
+
+```
+python3 scripts/kumpulkan_bukti.py --inventaris inventaris.csv --user audit \
+    --saya-pemilik-perangkat --out bukti
+python3 scripts/cek_port_publik.py --target-file target.txt \
+    --saya-pemilik-target --out hasil-port.json
+python3 scripts/rekap_jaringan.py --inventaris inventaris.csv --bukti bukti \
+    --port hasil-port.json --user-sah eka,audit,billing --out rekap.md
+```
+
+Hasilnya satu tabel: perangkat, status, prioritas, bukti, dan PIC. Panduan
+lengkap ada di `references/sapuan-jaringan.md`. Pengumpulan otomatis baru
+mendukung MikroTik; perangkat lain tampil sebagai `BELUM DIPERIKSA`.
+
+## Skrip satuan
+
+Hanya butuh Python 3:
 
 ```
 python3 scripts/cek_port_publik.py --target-file target.txt --saya-pemilik-target
